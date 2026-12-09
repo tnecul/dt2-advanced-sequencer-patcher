@@ -1,6 +1,6 @@
-# Digitakt II EN9T stock firmware patcher
+# Digitakt II advanced-sequencer stock firmware patcher
 
-Standalone patcher for the Digitakt II advanced-sequencer build. It applies
+Standalone patcher for the Digitakt II advanced-sequencer mod. It applies
 the pinned `.elemod` packages to a stock Digitakt II OS 1.17 firmware
 and verifies the resulting image.
 
