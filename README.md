@@ -1,7 +1,7 @@
 # Digitakt II EN9T stock firmware patcher
 
-Standalone patcher for the Digitakt II **EN9T** Playhead build. It applies
-the pinned EN9T `.elemod` packages to a stock Digitakt II OS 1.17 firmware
+Standalone patcher for the Digitakt II advanced-sequencer build. It applies
+the pinned `.elemod` packages to a stock Digitakt II OS 1.17 firmware
 and verifies the resulting image.
 
 This repository is independent of the Modwerk build environment, Docker, the
@@ -21,7 +21,7 @@ SHA-256  26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5
 size     1,882,016 bytes
 ```
 
-The EN9T packages are included:
+The advanced-sequencer packages are included:
 
 ```text
 packages/core-1.1.elemod
@@ -74,7 +74,7 @@ LICENSE                 GNU GPL version 2
 NOTICE                  Elekloader attribution and third-party notices
 ```
 
-The stock firmware and a prebuilt EN9T image are not part of this repository.
+The stock firmware and a prebuilt advanced-sequencer image are not part of this repository.
 
 ## How it works
 
@@ -102,10 +102,3 @@ The Digitakt II stock OS is Elektron's firmware. It is not included and is not
 covered by this repository's license. Modified firmware is not an official
 Elektron update; flashing is at your own risk and may affect warranty or
 support.
-
-## Hardware status
-
-EN9T is the Playhead `P.RST`/REV boundary-fix build. The project records the
-DSP boundary trace and image hash under the `build/EN9T` tag; the formal
-hardware result remains pending. Validate the patched image on your unit
-before relying on it.
