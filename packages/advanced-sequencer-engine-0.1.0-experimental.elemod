@@ -1,0 +1,238 @@
+{
+ "elemod": 2,
+ "id": "advanced-sequencer-engine",
+ "version": "0.1.0-experimental",
+ "title": "Advanced Sequencer Engine",
+ "description": "Diagnostic enabler for the Playhead sequencer engine; page/storage stay enabled.",
+ "category": "Sequencer",
+ "author": "",
+ "license": "GPL-2.0-or-later",
+ "target": {
+  "device": "digitakt-mk2",
+  "product": "Digitakt II",
+  "os": "1.17",
+  "syx_sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5",
+  "section3_sha256": "a1e7b657b705eba1a19d81c33c1e11ba9c409816447ad74005d7bbf36da6d964",
+  "section3_len": 3275616
+ },
+ "sections": {
+  ".run": {
+   "align": 4,
+   "len": 152,
+   "parts": [
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "0000"
+    ],
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "0000"
+    ],
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "00004eb9000000004fef000c4ef900000000"
+    ],
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "0000"
+    ],
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "0000"
+    ],
+    [
+     "stock",
+     "0x4030ddd8",
+     8
+    ],
+    [
+     "hex",
+     "00004fef000c4aaf00086728"
+    ],
+    [
+     "stock",
+     "0x40098e5a",
+     8
+    ],
+    [
+     "hex",
+     "49dc588f4a806718"
+    ],
+    [
+     "stock",
+     "0x40098e5a",
+     8
+    ],
+    [
+     "hex",
+     "4984588f7215b28067147214b280670442804e754eb90000000042804e754eb90000000042804e750000"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "asq_enable_key": [
+   ".run",
+   46
+  ],
+  "asq_enable_tick": [
+   ".run",
+   0
+  ]
+ },
+ "exports": [
+  "asq_enable_key",
+  "asq_enable_tick"
+ ],
+ "imports": [
+  "core_playhead_enable",
+  "core_playhead_engine_enable",
+  "core_playhead_gc_locks",
+  "core_playhead_play",
+  "core_playhead_stop",
+  "core_playhead_storage_enable",
+  "core_playhead_transport_tick"
+ ],
+ "weak": [],
+ "relocs": [
+  [
+   ".run",
+   6,
+   "abs32",
+   "sym:core_playhead_enable",
+   0
+  ],
+  [
+   ".run",
+   16,
+   "abs32",
+   "sym:core_playhead_engine_enable",
+   0
+  ],
+  [
+   ".run",
+   26,
+   "abs32",
+   "sym:core_playhead_storage_enable",
+   0
+  ],
+  [
+   ".run",
+   32,
+   "abs32",
+   "sym:core_playhead_transport_tick",
+   0
+  ],
+  [
+   ".run",
+   42,
+   "abs32",
+   "sym:core_playhead_gc_locks",
+   0
+  ],
+  [
+   ".run",
+   52,
+   "abs32",
+   "sym:core_playhead_enable",
+   0
+  ],
+  [
+   ".run",
+   62,
+   "abs32",
+   "sym:core_playhead_engine_enable",
+   0
+  ],
+  [
+   ".run",
+   72,
+   "abs32",
+   "sym:core_playhead_storage_enable",
+   0
+  ],
+  [
+   ".run",
+   132,
+   "abs32",
+   "sym:core_playhead_play",
+   0
+  ],
+  [
+   ".run",
+   142,
+   "abs32",
+   "sym:core_playhead_stop",
+   0
+  ]
+ ],
+ "sites": [],
+ "collections": {},
+ "contribute": [
+  {
+   "to": "ev_tick",
+   "order": 5,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:asq_enable_tick",
+     0
+    ]
+   ],
+   "claims": []
+  },
+  {
+   "to": "ev_key",
+   "order": 40,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:asq_enable_key",
+     0
+    ]
+   ],
+   "claims": []
+  }
+ ],
+ "copied": [],
+ "resources": {},
+ "requires": [
+  "core"
+ ],
+ "conflicts": [],
+ "build": {
+  "sources": {
+   "enable.c": "5e2571e3af7156d23132fc4c7ce38873d811ec0d30331f5ad710f977e3bf4fb6"
+  }
+ },
+ "signature": null
+}

@@ -1,0 +1,525 @@
+{
+ "id": "core",
+ "version": "1.1",
+ "license": "GPL-2.0-or-later",
+ "title": "core",
+ "category": "Framework",
+ "author": "irpina",
+ "description": "The boot copier and the hook bus for the Digitakt II: every other mod needs it. From 1.1 also each frame's per-track parameter values before the stock modulators (ev_frame_params), the key-LED frame before the stock views (ev_key_leds), the mods' project data and kit data, saved and loaded with the project and its kits and copied with the kits (core_projdata, core_kitdata), value rows for PERSONALIZE and SETTINGS (core_addvalue), the header's message (core_notice) and firmware locations as exports. On its own it changes nothing the unit does.",
+ "device": "digitakt-mk2",
+ "os": "1.17",
+ "sources": [
+  "../core/core.s",
+  "../core/settings.s",
+  "../core/fast.s",
+  "personalize.s",
+  "fw.s",
+  "frame.s",
+  "leds.s",
+  "store.s",
+  "store.c",
+  "rows.s",
+  "rows.c",
+  "../modwerk/seq-page.c",
+  "../modwerk/foundation-page-entry.s",
+  "../modwerk/poc-lock.c",
+  "../modwerk/poc-lock-entry.s",
+  "../modwerk/seq-playhead.c",
+  "../modwerk/poc-block-entry.s",
+  "../modwerk/seq-playhead-engine.c",
+  "../modwerk/seq-playhead-ui.c",
+  "../modwerk/seq-playhead-engine-entry.s"
+ ],
+ "defsym": {
+  "DRAWALL": "0x4011bc96",
+  "KEYDISP": "0x40030bd0",
+  "ENCDISP": "0x40030b64",
+  "OP_NEW": "0x4011ebd0",
+  "ITEM_CTOR": "0x40115a44",
+  "MENU_ADD": "0x4011527a",
+  "FN_MGR": "0x4019d8a8",
+  "SETTINGS_RET": "0x400a5eb2",
+  "NO_DTIM0": "1",
+  "VBR_FN": "0x400019b0",
+  "FW_FILLRECT": "0x401131ae",
+  "FW_TEXTF": "0x40113dc8",
+  "FW_TEXTBOX": "0x40113fd4",
+  "FW_FONT": "0x44d2e70c",
+  "FW_FONT_NARROW": "0x44d2e6f4",
+  "FW_FONT_MENU": "0x402a9be0",
+  "FW_INVALIDATE": "0x4011b126",
+  "FW_KEY_DOWN": "0x4011e150",
+  "FW_LED_SET": "0x400308e0",
+  "FW_ENC_INIT": "0x40111b68",
+  "FW_ENC_FILTER": "0x40111cda",
+  "FW_ENC_LIST": "0x40111e42",
+  "FW_ENC_PARAM": "0x44d2e654",
+  "FW_ENC_DEPTH": "0x44d2e670",
+  "FW_ENC_STEPS": "0x44d2e600",
+  "FW_UI_STATES": "0x401998c0",
+  "FW_TOAST": "0x4005b23a",
+  "FW_BRAIN": "0x40198c24",
+  "FW_VIEW_PUSH": "0x4011c08a",
+  "FW_NAME_VIEW": "0x40117c70",
+  "FW_STR_NEW": "0x401e7e7a",
+  "FW_STR_FREE": "0x401e63ca",
+  "FW_SP_RELEASE": "0x40197d26",
+  "FW_SP_INPLACE": "0x401ef190",
+  "FW_VT_MAIN": "0x40216f14",
+  "FW_VT_FUNC": "0x401f9208",
+  "FW_VT_TRK": "0x401f9ec8",
+  "FW_CARD_READ": "0x4012e1b6",
+  "FW_CARD_WRITE": "0x4012e39c",
+  "MEMCPY": "0x40136388",
+  "FW_PROJECT": "0x41776c9c",
+  "FW_PATTERNS": "0x41776cb8",
+  "FW_KITS": "0x426532b8",
+  "FW_PATTERN_SIZE": "0x1db8c",
+  "KIT_SIZE": "0x5574",
+  "KIT_PAD": "0x573e",
+  "KIT_ROOM": "194",
+  "PATTERN_OBJ": "0x44f370a0",
+  "KIT_LOAD_A3_RAM": "0",
+  "MODS_STOCK": "0x400d9508",
+  "LEDS_CLEAR": "0x4003098e",
+  "FRAME_STRIDE": "71"
+ },
+ "sites": [
+  {
+   "addr": "0x40000538",
+   "stock": "4eb9400019b0",
+   "op": "jsr",
+   "target": "boot"
+  },
+  {
+   "addr": "0x40032ad4",
+   "stock": "4eb94011bc60",
+   "op": "jsr",
+   "target": "core_tick"
+  },
+  {
+   "addr": "0x40032b3a",
+   "stock": "4eb94011bc96",
+   "op": "jsr",
+   "target": "core_draw"
+  },
+  {
+   "addr": "0x40033d94",
+   "stock": "4eb940030bd0",
+   "op": "jsr",
+   "target": "core_key"
+  },
+  {
+   "addr": "0x40033dde",
+   "stock": "4eb940030b64",
+   "op": "jsr",
+   "target": "core_enc"
+  },
+  {
+   "addr": "0x400a5eac",
+   "stock": "205248780002",
+   "op": "jmp",
+   "target": "core_settings"
+  },
+  {
+   "addr": "0x4009e2a2",
+   "stock": "4cef7c7c0018",
+   "op": "jmp",
+   "target": "core_personalize"
+  },
+  {
+   "addr": "0x4002e90c",
+   "stock": "4eb9400d9508",
+   "op": "jsr",
+   "target": "core_frame"
+  },
+  {
+   "addr": "0x400311a2",
+   "stock": "4ebaf7ea2f02",
+   "op": "jsr",
+   "target": "core_key_leds"
+  },
+  {
+   "addr": "0x400dbee4",
+   "stock": "223cbacef00c",
+   "op": "jsr",
+   "target": "core_kit_save"
+  },
+  {
+   "addr": "0x400db8be",
+   "stock": "223cbacef00c",
+   "op": "jsr",
+   "target": "core_kit_load"
+  },
+  {
+   "addr": "0x400df932",
+   "stock": "26bcbeefbace",
+   "op": "jsr",
+   "target": "core_proj_save"
+  },
+  {
+   "addr": "0x400df99c",
+   "stock": "203cbeefbace",
+   "op": "jsr",
+   "target": "core_proj_load"
+  },
+  {
+   "addr": "0x40136388",
+   "stock": "226f0004206f0008202f000c",
+   "op": "jmp",
+   "target": "core_memcpy"
+  },
+  {
+   "addr": "0x400801ac",
+   "op": "bytes",
+   "new": "4e754e714e71",
+   "kind": "code",
+   "stock": "4eb9401998c0"
+  },
+  {
+   "addr": "0x40080e6a",
+   "op": "jsr",
+   "target": "core_page_rec_check",
+   "stock": "4eb94005b0d0"
+  },
+  {
+   "addr": "0x40080242",
+   "op": "jsr",
+   "target": "core_page_rec_check",
+   "stock": "4eb94005b0d0"
+  },
+  {
+   "addr": "0x401fb9c8",
+   "op": "ptr",
+   "target": "core_setup_page_key",
+   "stock": "40080c62"
+  },
+  {
+   "addr": "0x401fb9d0",
+   "op": "ptr",
+   "target": "core_setup_page_draw",
+   "stock": "4008043a"
+  },
+  {
+   "addr": "0x401fb9e8",
+   "op": "ptr",
+   "target": "core_setup_view_close",
+   "stock": "4011b1ca"
+  },
+  {
+   "addr": "0x401fba04",
+   "op": "ptr",
+   "target": "core_setup_page_enc",
+   "stock": "4008003c"
+  },
+  {
+   "addr": "0x401fba7c",
+   "op": "ptr",
+   "target": "core_setup_page_led",
+   "stock": "40080430"
+  },
+  {
+   "addr": "0x400801a4",
+   "op": "jmp",
+   "target": "core_setup_page_enc_if_entry",
+   "stock": "59af00046000fe92"
+  },
+  {
+   "addr": "0x4007f75a",
+   "op": "jsr",
+   "target": "core_setup_view_init",
+   "stock": "4eb94011afbc"
+  },
+  {
+   "addr": "0x400dc680",
+   "op": "bytes",
+   "new": "784f",
+   "kind": "code",
+   "stock": "784c"
+  },
+  {
+   "addr": "0x400dae88",
+   "op": "jsr",
+   "target": "poc_id_map_entry",
+   "stock": "2f027410222f0008"
+  },
+  {
+   "addr": "0x400dc804",
+   "op": "jsr",
+   "target": "poc_save_rows_entry",
+   "stock": "4fefffe448d73c1c"
+  },
+  {
+   "addr": "0x400d6916",
+   "op": "jsr",
+   "target": "poc_apply_entry",
+   "stock": "4fefffe87047"
+  },
+  {
+   "addr": "0x400e5cdc",
+   "op": "jmp",
+   "target": "core_playhead_pattern_init_entry",
+   "stock": "2f0a203c00002000"
+  },
+  {
+   "addr": "0x400dc460",
+   "op": "jmp",
+   "target": "core_playhead_loader_copy_entry",
+   "stock": "4eb940136388"
+  },
+  {
+   "addr": "0x400dc7b0",
+   "op": "jmp",
+   "target": "core_playhead_loader_entry",
+   "stock": "508f4a00660a"
+  },
+  {
+   "addr": "0x40066264",
+   "op": "bytes",
+   "new": "4e71",
+   "kind": "code",
+   "stock": "67d2"
+  },
+  {
+   "addr": "0x40066272",
+   "op": "jsr",
+   "target": "core_setup_pagekey_led",
+   "stock": "4eb9400308e0"
+  },
+  {
+   "addr": "0x400789fc",
+   "op": "jsr",
+   "target": "core_playhead_start_call",
+   "stock": "4eb9400d624a"
+  },
+  {
+   "addr": "0x40078a16",
+   "op": "jsr",
+   "target": "core_playhead_start_call",
+   "stock": "4eb9400d624a"
+  },
+  {
+   "addr": "0x400cc01e",
+   "op": "jsr",
+   "target": "core_playhead_start_call",
+   "stock": "4eb9400d624a"
+  },
+  {
+   "addr": "0x4011f3a0",
+   "op": "jsr",
+   "target": "core_playhead_start_call",
+   "stock": "4eb9400d624a"
+  },
+  {
+   "addr": "0x4011f430",
+   "op": "jsr",
+   "target": "core_playhead_start_call",
+   "stock": "4eb9400d624a"
+  },
+  {
+   "addr": "0x400d6982",
+   "op": "jmp",
+   "target": "core_playhead_audio_entry",
+   "stock": "4fefffcc48d77cfc"
+  },
+  {
+   "addr": "0x400d6e88",
+   "op": "jmp",
+   "target": "core_playhead_midi_entry",
+   "stock": "4fefffcc48d77cfc"
+  },
+  {
+   "addr": "0x400d67fe",
+   "op": "jmp",
+   "target": "core_playhead_grid_step",
+   "stock": "720f202f0004"
+  },
+  {
+   "addr": "0x400d87ee",
+   "op": "jsr",
+   "target": "core_playhead_pattern_arm_entry",
+   "stock": "23c243165128"
+  },
+  {
+   "addr": "0x4005d880",
+   "op": "jsr",
+   "target": "core_playhead_grid_map",
+   "stock": "4eb9400309f6"
+  },
+  {
+   "addr": "0x4005d8ae",
+   "op": "jsr",
+   "target": "core_playhead_grid_map",
+   "stock": "4eb9400309f6"
+  },
+  {
+   "addr": "0x40070280",
+   "op": "jsr",
+   "target": "core_playhead_grid_map",
+   "stock": "4eb9400309f6"
+  },
+  {
+   "addr": "0x4001934a",
+   "op": "bytes",
+   "kind": "code",
+   "new": "49f900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "49f9400309f6"
+  },
+  {
+   "addr": "0x4005d6de",
+   "op": "bytes",
+   "kind": "code",
+   "new": "49f900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "49f9400309f6"
+  },
+  {
+   "addr": "0x4005d8d6",
+   "op": "bytes",
+   "kind": "code",
+   "new": "49f900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "49f9400309f6"
+  },
+  {
+   "addr": "0x40070130",
+   "op": "bytes",
+   "kind": "code",
+   "new": "4bf900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "4bf9400309f6"
+  },
+  {
+   "addr": "0x4007017e",
+   "op": "bytes",
+   "kind": "code",
+   "new": "4df900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "4df9400309f6"
+  },
+  {
+   "addr": "0x40070186",
+   "op": "bytes",
+   "kind": "code",
+   "new": "4bf900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "4bf9400309f6"
+  },
+  {
+   "addr": "0x4007029e",
+   "op": "bytes",
+   "kind": "code",
+   "new": "4bf900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "4bf9400309f6"
+  },
+  {
+   "addr": "0x400f72b4",
+   "op": "bytes",
+   "kind": "code",
+   "new": "4df900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "4df9400309f6"
+  },
+  {
+   "addr": "0x400f72d4",
+   "op": "bytes",
+   "kind": "code",
+   "new": "47f900000000",
+   "relocs": [
+    [
+     2,
+     "abs32",
+     "sym:core_playhead_grid_map",
+     0
+    ]
+   ],
+   "stock": "47f9400309f6"
+  }
+ ],
+ "subscribe": [
+  {
+   "event": "ev_tick",
+   "fn": "core_fastcopy",
+   "order": 0
+  },
+  {
+   "event": "ev_key_leds",
+   "fn": "core_setup_key_leds"
+  }
+ ],
+ "collections": {
+  "ev_tick": 4,
+  "ev_draw": 4,
+  "ev_key": 4,
+  "ev_enc": 4,
+  "ev_settings": 4,
+  "ev_personalize": 4,
+  "core_fast": 16,
+  "ev_frame_params": 4,
+  "ev_key_leds": 4,
+  "core_projdata": 4,
+  "core_kitdata": 4,
+  "ev_seq_note": 4,
+  "ev_seq_grid": 4,
+  "ev_seq_audio_phrase": 4,
+  "core_project_archive": 4
+ }
+}

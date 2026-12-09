@@ -1,0 +1,25 @@
+{
+ "version": "EN9T",
+ "stock": {
+  "sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5",
+  "bytes": 1882016
+ },
+ "image": {
+  "file": "dt2-advanced-EN9T.syx",
+  "sha256": "3c8cc2b413684bf99d7acc5bc3a657757f4ac7de2a61dbd0536605cfce4def08",
+  "bytes": 1953952
+ },
+ "packages": [
+  {
+   "file": "core-1.1.elemod",
+   "sha256": "a3eb4ae5c75bd336885963591009ffcb32c30dbc6b3386fb8b66a002cf9e2187",
+   "bytes": 219636
+  },
+  {
+   "file": "advanced-sequencer-engine-0.1.0-experimental.elemod",
+   "sha256": "0aa3bf7dc46c8e9f2e083a1c36769906ec0d33a488bf5e57f477150657062234",
+   "bytes": 3348
+  }
+ ],
+ "note": "The stock firmware is supplied by the user; it is not in this bundle."
+}

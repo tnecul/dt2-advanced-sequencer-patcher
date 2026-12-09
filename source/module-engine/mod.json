@@ -1,0 +1,16 @@
+{
+  "id": "advanced-sequencer-engine",
+  "version": "0.1.0-experimental",
+  "title": "Advanced Sequencer Engine",
+  "category": "Sequencer",
+  "license": "GPL-2.0-or-later",
+  "description": "Diagnostic enabler for the Playhead sequencer engine; page/storage stay enabled.",
+  "device": "digitakt-mk2",
+  "os": "1.17",
+  "sources": ["enable.c"],
+  "subscribe": [
+    { "event": "ev_tick", "fn": "asq_enable_tick", "order": 5 },
+    { "event": "ev_key", "fn": "asq_enable_key", "order": 40 }
+  ],
+  "requires": ["core"]
+}
